@@ -1,0 +1,59 @@
+[package]
+name = "veil"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Zero-copy Copy-on-Write transaction sandbox for any shell command or AI coding agent: instant shadow run, OS kernel write-jail, risk-audited diff, selective apply with 3-way drift guard, and atomic BLAKE3 undo."
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/qinghuanandejiangshi/veil"
+documentation = "https://github.com/qinghuanandejiangshi/veil#readme"
+exclude = ["docs/images/*"]
+keywords = ["sandbox", "ai-agent", "dry-run", "rollback", "cow"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "veil"
+path = "src/main.rs"
+
+[dependencies]
+blake3 = "1.8"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive", "env", "wrap_help"] }
+dirs = "6.0"
+ignore = "0.4"
+owo-colors = { version = "4.1", features = ["supports-colors"] }
+rayon = "1.10"
+reflink-copy = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+similar = { version = "2.7", features = ["inline"] }
+thiserror = "2.0"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+landlock = "0.4"
+
+[dev-dependencies]
+tempfile = "3.14"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+too_many_lines = "allow"
+struct_excessive_bools = "allow"

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="148" viewBox="0 0 880 148" role="img" aria-label="veil — Copy-on-Write transaction sandbox">
+  <defs>
+    <style>
+      .brand { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp dark industrial card (looks sharp on both GitHub Light & Dark themes) -->
+  <rect x="0.5" y="0.5" width="879" height="147" rx="12" fill="#0d1117" stroke="#30363d"/>
+
+  <!-- Subtle architectural grid accent on right side -->
+  <g opacity="0.14" stroke="#58a6ff" stroke-width="1">
+    <line x1="660" y1="1" x2="660" y2="147"/>
+    <line x1="715" y1="1" x2="715" y2="147"/>
+    <line x1="770" y1="1" x2="770" y2="147"/>
+    <line x1="825" y1="1" x2="825" y2="147"/>
+    <line x1="620" y1="38" x2="879" y2="38"/>
+    <line x1="620" y1="74" x2="879" y2="74"/>
+    <line x1="620" y1="110" x2="879" y2="110"/>
+  </g>
+
+  <!-- Minimalist Layered-Shadow Emblem (represents CoW shadow layer over protected real workspace) -->
+  <g transform="translate(38, 34)">
+    <!-- Back layer: protected real workspace -->
+    <rect x="0" y="16" width="52" height="52" rx="10" fill="#161b22" stroke="#484f58" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <!-- Front offset layer: active CoW shadow -->
+    <rect x="14" y="2" width="52" height="52" rx="10" fill="url(#accent)"/>
+    <!-- Crisp geometric 'V' cutout -->
+    <path d="M 28 18 L 40 39 L 52 18" fill="none" stroke="#0d1117" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Wordmark + Tagline -->
+  <text x="128" y="68" class="brand" font-size="40" font-weight="800" letter-spacing="-1.2" fill="#f0f6fc">veil</text>
+  <rect x="210" y="42" width="60" height="22" rx="5" fill="#1f2937" stroke="#374151"/>
+  <text x="240" y="57" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#38bdf8">v0.1.0</text>
+
+  <text x="128" y="98" class="brand" font-size="15" font-weight="500" fill="#c9d1d9">--dry-run + git diff + atomic undo for ANY command or AI coding agent</text>
+  <text x="128" y="121" class="mono" font-size="11.5" fill="#8b949e">APFS / Reflink CoW  ·  Seatbelt / Landlock  ·  3-Way Drift Guard  ·  BLAKE3 Undo  ·  MCP</text>
+
+  <!-- Right-side compact status pill -->
+  <g transform="translate(686, 52)">
+    <rect x="0" y="0" width="164" height="44" rx="7" fill="#161b22" stroke="#30363d"/>
+    <circle cx="18" cy="22" r="4.5" fill="#3fb950"/>
+    <text x="32" y="19" class="mono" font-size="10.5" font-weight="700" fill="#e6edf3">0 DOCKER · 0 FUSE</text>
+    <text x="32" y="34" class="mono" font-size="10" fill="#8b949e">Pure Rust · 2.4 MB</text>
+  </g>
+</svg>

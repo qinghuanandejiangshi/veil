@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="316" viewBox="0 0 960 316" role="img" aria-label="veil zero-copy CoW transaction lifecycle">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Background card -->
+  <rect x="0.5" y="0.5" width="959" height="315" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="24" y="34" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">VEIL TRANSACTION LIFECYCLE</text>
+  <text x="236" y="34" class="mono" font-size="11" fill="#64748b">CoW Shadow · Kernel Write-Jail · 3-Way Drift Guard · BLAKE3 Undo</text>
+  <line x1="24" y1="48" x2="936" y2="48" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Stage 1: BEGIN -->
+  <rect x="24" y="70" width="164" height="124" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="24" y="70" width="164" height="26" rx="7" fill="#0f172a"/>
+  <rect x="24" y="88" width="164" height="8" fill="#0f172a"/>
+  <text x="106" y="87" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ffffff">1. BEGIN (CoW)</text>
+  <text x="36" y="116" class="sans" font-size="11.5" font-weight="600" fill="#0f172a">Instant Shadow Clone</text>
+  <text x="36" y="136" class="mono" font-size="10" fill="#475569">• APFS clonefile (0 B)</text>
+  <text x="36" y="154" class="mono" font-size="10" fill="#475569">• Linux FICLONE CoW</text>
+  <text x="36" y="172" class="mono" font-size="10" fill="#475569">• BLAKE3 Baseline</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="188" y1="132" x2="210" y2="132" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: RUN -->
+  <rect x="214" y="70" width="168" height="124" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="214" y="70" width="168" height="26" rx="7" fill="#1d4ed8"/>
+  <rect x="214" y="88" width="168" height="8" fill="#1d4ed8"/>
+  <text x="298" y="87" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ffffff">2. RUN (WRITE-JAIL)</text>
+  <text x="226" y="116" class="sans" font-size="11.5" font-weight="600" fill="#0f172a">Kernel Isolation</text>
+  <text x="226" y="136" class="mono" font-size="10" fill="#475569">• Seatbelt / Landlock</text>
+  <text x="226" y="154" class="mono" font-size="10" fill="#475569">• Origin: HARD DENY</text>
+  <text x="226" y="172" class="mono" font-size="10" fill="#475569">• --no-net / --deny-sec</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="382" y1="132" x2="404" y2="132" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: AUDIT -->
+  <rect x="408" y="70" width="168" height="124" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="408" y="70" width="168" height="26" rx="7" fill="#b45309"/>
+  <rect x="408" y="88" width="168" height="8" fill="#b45309"/>
+  <text x="492" y="87" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ffffff">3. AUDIT &amp; EXEC</text>
+  <text x="420" y="116" class="sans" font-size="11.5" font-weight="600" fill="#0f172a">Diff &amp; Risk Radar</text>
+  <text x="420" y="136" class="mono" font-size="10" fill="#475569">• Deletions / .env / +x</text>
+  <text x="420" y="154" class="mono" font-size="10" fill="#475569">• Symlink escape guard</text>
+  <text x="420" y="172" class="mono" font-size="10" fill="#475569">• veil exec (run tests)</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="576" y1="132" x2="598" y2="132" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Stage 4: APPLY -->
+  <rect x="602" y="70" width="160" height="124" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+  <rect x="602" y="70" width="160" height="26" rx="7" fill="#15803d"/>
+  <rect x="602" y="88" width="160" height="8" fill="#15803d"/>
+  <text x="682" y="87" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ffffff">4. APPLY (3-WAY)</text>
+  <text x="614" y="116" class="sans" font-size="11.5" font-weight="600" fill="#14532d">Safe Promotion</text>
+  <text x="614" y="136" class="mono" font-size="10" fill="#166534">• Selective file pick</text>
+  <text x="614" y="154" class="mono" font-size="10" fill="#166534">• 3-Way Drift Guard</text>
+  <text x="614" y="172" class="mono" font-size="10" fill="#166534">• Atomic rename()</text>
+
+  <!-- Arrow 4->5 -->
+  <line x1="762" y1="132" x2="784" y2="132" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5: UNDO -->
+  <rect x="788" y="70" width="148" height="124" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="788" y="70" width="148" height="26" rx="7" fill="#0f766e"/>
+  <rect x="788" y="88" width="148" height="8" fill="#0f766e"/>
+  <text x="862" y="87" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ffffff">5. UNDO (BLAKE3)</text>
+  <text x="800" y="116" class="sans" font-size="11.5" font-weight="600" fill="#0f172a">Atomic Rollback</text>
+  <text x="800" y="136" class="mono" font-size="10" fill="#475569">• Exact byte restore</text>
+  <text x="800" y="154" class="mono" font-size="10" fill="#475569">• Mode &amp; symlinks</text>
+  <text x="800" y="172" class="mono" font-size="10" fill="#475569">• Prunes new files</text>
+
+  <!-- Discard branch under Stage 3 -->
+  <line x1="492" y1="194" x2="492" y2="232" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <rect x="352" y="236" width="280" height="52" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="492" y="257" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#b91c1c">DISCARD (veil discard / [q])</text>
+  <text x="492" y="275" text-anchor="middle" class="sans" font-size="10.5" fill="#7f1d1d">Shadow deleted in 1ms · 0 bytes touched</text>
+
+  <!-- Bottom note on left -->
+  <rect x="24" y="236" width="308" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="38" y="257" class="sans" font-size="11" font-weight="700" fill="#0f172a">Dual Interface (Zero Docker / Zero FUSE)</text>
+  <text x="38" y="275" class="mono" font-size="10" fill="#475569">CLI: veil run -- &lt;cmd&gt;  |  MCP: veil mcp</text>
+
+  <!-- Bottom note on right -->
+  <rect x="652" y="236" width="284" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="666" y="257" class="sans" font-size="11" font-weight="700" fill="#0f172a">Storage Hygiene (Mark-and-Sweep GC)</text>
+  <text x="666" y="275" class="mono" font-size="10" fill="#475569">veil prune — GC expired tx &amp; blobs</text>
+</svg>
