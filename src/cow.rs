@@ -53,13 +53,13 @@ pub fn probe_cow_capability(workspace: &Path) -> CloneStrategy {
     };
 
     let src = probe_dir.join("src");
-    let dst = probe_dir.join("dst");
     let result = (|| -> std::io::Result<CloneStrategy> {
         fs::create_dir_all(&src)?;
         fs::write(src.join("probe.txt"), b"veil-cow-probe")?;
 
         #[cfg(target_os = "macos")]
         {
+            let dst = probe_dir.join("dst");
             if try_apfs_clonefile(&src, &dst).unwrap_or(false) {
                 return Ok(CloneStrategy::ApfsClonefile);
             }

@@ -3,8 +3,7 @@ use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
 use landlock::{
-    ABI, Access, AccessFs, Ruleset, RulesetAttr, RulesetCreatedAttr, RulesetStatus,
-    path_beneath_rules,
+    ABI, AccessFs, Ruleset, RulesetAttr, RulesetCreatedAttr, RulesetStatus, path_beneath_rules,
 };
 
 use crate::error::Result;
@@ -38,25 +37,43 @@ pub fn execute(cmd: &[String], config: &SandboxConfig) -> Result<SpawnOutcome> {
         return run_unsandboxed(cmd, config);
     }
 
+    let canon_origin = config
+        .origin_dir
+        .canonicalize()
+        .unwrap_or_else(|_| config.origin_dir.clone());
+
     let mut allowed: Vec<PathBuf> = config.all_allowed_write_paths();
-    allowed.push(PathBuf::from("/tmp"));
+    // 仅当真实工作区不在 /tmp（或 TMPDIR）之下时才放行对应临时目录，避免 Landlock 纯白名单意外覆盖原工作区
+    let sys_tmp = PathBuf::from("/tmp");
+    if !canon_origin.starts_with(&sys_tmp) {
+        allowed.push(sys_tmp);
+    }
     allowed.push(PathBuf::from("/dev/null"));
     allowed.push(PathBuf::from("/dev/zero"));
     allowed.push(PathBuf::from("/dev/tty"));
     allowed.push(PathBuf::from("/dev/pts"));
     if let Ok(tmpdir) = std::env::var("TMPDIR") {
-        allowed.push(PathBuf::from(tmpdir));
+        let td = PathBuf::from(&tmpdir);
+        let canon_td = td.canonicalize().unwrap_or(td);
+        if !canon_origin.starts_with(&canon_td) {
+            allowed.push(canon_td);
+        }
     }
 
-    // 区分目录与普通/设备文件，避免向非目录句柄授予目录专属权限触发 EINVAL
+    // 区分目录与普通/设备文件，避免向非目录句柄授予目录专属权限触发 EINVAL；
+    // 同时过滤掉任何作为真实工作区祖先的路径（防止 Landlock 纯白名单穿透原工作区）
     let mut allowed_dirs = Vec::new();
     let mut allowed_files = Vec::new();
     for p in allowed {
-        if let Ok(meta) = std::fs::metadata(&p) {
+        let canon_p = p.canonicalize().unwrap_or(p);
+        if canon_origin.starts_with(&canon_p) {
+            continue;
+        }
+        if let Ok(meta) = std::fs::metadata(&canon_p) {
             if meta.is_dir() {
-                allowed_dirs.push(p);
+                allowed_dirs.push(canon_p);
             } else {
-                allowed_files.push(p);
+                allowed_files.push(canon_p);
             }
         }
     }
